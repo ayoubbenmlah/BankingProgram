@@ -1,35 +1,110 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
-#include <stdbool.h>
 #include <ctype.h>
+#include <stdbool.h>
+#include <time.h>
+#include <windows.h>
+int  appeand_user_data_to_file();
+int  delete_data_base();
+
+
 typedef struct{
   char username[50];
   double balance; 
+  
 }user_data_structure;
 
+
 int main(){
+  bool is_running=true;
+  char user_choice='\0';
+  printf("-------------Welcode to our Bank employe interface-------------\n");
+  printf("What services would you like to access?\n");
+  printf("1.Add new customers to our data base.\n");
+  printf("2.delete a customer from the data base\n");
+  printf("3.delete data base\n");
+  printf("4.Exit program\n");
+  do{
+    printf("Enter choice: ");
+    scanf(" %c",&user_choice);
+    getchar();
+    switch(user_choice){
+      case '1':
+        appeand_user_data_to_file();
+      break; 
+      case '3':
+        delete_data_base();
+        break;
+      case '4':
+        printf("Exiting program.\n");
+        is_running=false;
+        break;
+      default:
+        printf("Error!!\n");
+        break;
+    }
+    
+  }while(is_running);
+  return 0;
+}
+
+
+int  appeand_user_data_to_file(){
   user_data_structure user_data;
-  printf("Welcome to the bank of Insert_name\n");
-  FILE *pFile=fopen("Data_set.txt","w");
-  
+
+  FILE *pFile=fopen("Data_set.txt","a");
+  if(pFile==NULL){
+    printf("Error code 107!\n");
+    return 1;
+  }
+
   char user_choice='\0';
   do{
-    
+
       printf("Username: ");
       fgets(user_data.username,sizeof(user_data.username),stdin);
-      user_data.username[strlen(user_data.username)-1];
+      user_data.username[strcspn(user_data.username,"\n")]='\0';
+      //strcpn will find (y in x) or (x,y)
       printf("Successfuly added user -----> %s\n",user_data.username);
+
       printf("Enter balance: ");
       scanf("%lf",&user_data.balance);
-      printf("Successfuly added Balance of ----->%lf\n",user_data.balance);
+      printf("Successfuly added Balance of ----->%.2lf\n",user_data.balance);
 
       printf("Do you want to Add a new users(Y/N): ");
       scanf(" %c",&user_choice);
+      getchar();
+      fprintf(pFile,"Use name:%s\n",user_data.username);
+      fprintf(pFile,"Balance:%.2lf\n",user_data.balance);
+      fprintf(pFile,"----------------------------------------\n");
       
-    }while(toupper(user_choice)!='Y');
+      printf("----------------------------------------\n");
+      
+    }while(toupper(user_choice)=='Y');
 
     fclose(pFile);
-    return 0;
-  }
+    pFile=NULL;
+}
 
+int  delete_data_base(){
+  
+  char user_choie='\0';
+  printf("Are you sure you want to delete the data base(Y/N): ");
+  scanf("%c",&user_choie);
+  if(toupper(user_choie)=='Y'){
+    FILE *fpointer=fopen("Data_set.txt","w");
+    if(fpointer==NULL){
+      printf("Error code 107!\n");
+      return 1;
+    }
+    fprintf(fpointer,"");
+    printf("Data base deleted\n");
+    printf("----------------------------------------\n");
+    fclose(fpointer);
+    fpointer=NULL;
+  }else{
+    printf("Canceled Deletion\n");
+    printf("----------------------------------------\n");
+  }
+  
+}
