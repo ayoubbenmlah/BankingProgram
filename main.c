@@ -125,10 +125,12 @@ int  delete_user_from_data_base(){
   printf("Which user would you like to delete: ");
   fgets(user_choice,sizeof(user_choice),stdin);
   user_choice[strcmp(user_choice,"\n")]='\0';
-  fgetchar();
+  getchar();
   while(fgets(buffer,sizeof(buffer),pFile)!=NULL){
+    printf("%s\n",buffer);//it's only reading the first line of the txt file therfor outputing a "user not found" since it is not even getting past the first user 
+    //this probably has something to do with the string data type given i need to work more on this aspect.
     if(strstr(buffer,user_choice)!=NULL){
-      fputs(buffer,Updated_Data_base);
+      fprintf(Updated_Data_base,"%s",buffer);
     }else{
       printf("user not found \n");
       return 1;
