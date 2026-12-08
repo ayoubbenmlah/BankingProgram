@@ -6,6 +6,7 @@
 #include <windows.h>
 int  appeand_user_data_to_file();
 int  delete_data_base();
+int  delete_user_from_data_base();
 
 
 typedef struct{
@@ -32,6 +33,9 @@ int main(){
       case '1':
         appeand_user_data_to_file();
       break; 
+      case '2':
+        delete_user_from_data_base();
+        break;
       case '3':
         delete_data_base();
         break;
@@ -74,10 +78,8 @@ int  appeand_user_data_to_file(){
       printf("Do you want to Add a new users(Y/N): ");
       scanf(" %c",&user_choice);
       getchar();
-      fprintf(pFile,"Use name:%s\n",user_data.username);
-      fprintf(pFile,"Balance:%.2lf\n",user_data.balance);
-      fprintf(pFile,"----------------------------------------\n");
-      
+      fprintf(pFile,"{%s,%.2lf}\n",user_data.username,user_data.balance);
+      fprintf(pFile,"%s","----------------------------------------\n");
       printf("----------------------------------------\n");
       
     }while(toupper(user_choice)=='Y');
@@ -105,6 +107,38 @@ int  delete_data_base(){
   }else{
     printf("Canceled Deletion\n");
     printf("----------------------------------------\n");
+  
+  }
+  
+}
+
+
+int  delete_user_from_data_base(){
+  FILE* pFile=fopen("Data_set.txt","r");
+  FILE* Updated_Data_base=fopen("Updated_Data_base.txt","w");
+  if(pFile==NULL || Updated_Data_base==NULL){
+    printf("Error opening Data set!!\n");
+    return 1;
+  }
+  char user_choice[50];
+  char buffer[1024];
+  printf("Which user would you like to delete: ");
+  fgets(user_choice,sizeof(user_choice),stdin);
+  user_choice[strcmp(user_choice,"\n")]='\0';
+  fgetchar();
+  while(fgets(buffer,sizeof(buffer),pFile)!=NULL){
+    if(strstr(buffer,user_choice)!=NULL){
+      fputs(buffer,Updated_Data_base);
+    }else{
+      printf("user not found \n");
+      return 1;
+    }
+      printf("User deleted successfully.\n");
+    fclose(Updated_Data_base);
+    fclose(pFile);
+    pFile=NULL;
+    Updated_Data_base=NULL;
+    return 0;
   }
   
 }
