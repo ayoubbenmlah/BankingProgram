@@ -36,7 +36,7 @@ int main(){
         appeand_user_data_to_file();
       break; 
       case '2':
-        delete_user_from_data_base();
+        //delete_user_from_data_base();
         break;
       case '3':
         delete_data_base();
@@ -58,7 +58,7 @@ int main(){
 int  appeand_user_data_to_file(){
   user_data_structure user_data;
 
-  FILE *pFile=fopen("Data_set.txt","a");
+  FILE *pFile=fopen("Data_set.dat","a");
   if(pFile==NULL){
     printf("Error code 107!\n");
     return 1;
@@ -94,8 +94,9 @@ int  delete_data_base(){
   char user_choie='\0';
   printf("Are you sure you want to delete the data base(Y/N): ");
   scanf("%c",&user_choie);
+  
   if(toupper(user_choie)=='Y'){
-    FILE *fpointer=fopen("Data_set.txt","w");
+    FILE *fpointer=fopen("Data_set.dat","w");
     if(fpointer==NULL){
       printf("Error code 107!\n");
       return 1;
@@ -114,6 +115,7 @@ int  delete_data_base(){
   
 }
 
+//this code below sucks and need work to do later.²
 /*
 int  delete_user_from_data_base(){
   FILE* pFile=fopen("Data_set.txt","r");
