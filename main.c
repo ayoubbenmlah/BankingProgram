@@ -3,7 +3,9 @@
 #include <ctype.h>
 #include <stdbool.h>
 #include <time.h>
-#include <windows.h>
+#include <unistd.h>
+
+
 int  appeand_user_data_to_file();
 int  delete_data_base();
 int  delete_user_from_data_base();
@@ -89,7 +91,6 @@ int  appeand_user_data_to_file(){
 }
 
 int  delete_data_base(){
-  
   char user_choie='\0';
   printf("Are you sure you want to delete the data base(Y/N): ");
   scanf("%c",&user_choie);
@@ -99,7 +100,8 @@ int  delete_data_base(){
       printf("Error code 107!\n");
       return 1;
     }
-    fprintf(fpointer,"");
+
+    fprintf(fpointer,"%s","");
     printf("Data base deleted\n");
     printf("----------------------------------------\n");
     fclose(fpointer);
@@ -112,10 +114,11 @@ int  delete_data_base(){
   
 }
 
-
+/*
 int  delete_user_from_data_base(){
   FILE* pFile=fopen("Data_set.txt","r");
   FILE* Updated_Data_base=fopen("Updated_Data_base.txt","w");
+
   if(pFile==NULL || Updated_Data_base==NULL){
     printf("Error opening Data set!!\n");
     return 1;
@@ -124,10 +127,11 @@ int  delete_user_from_data_base(){
   char buffer[1024];
   printf("Which user would you like to delete: ");
   fgets(user_choice,sizeof(user_choice),stdin);
-  user_choice[strcmp(user_choice,"\n")]='\0';
+  user_choice[strcspn(user_choice,"\n")]='\0';
   getchar();
+  
   while(fgets(buffer,sizeof(buffer),pFile)!=NULL){
-    printf("%s\n",buffer);//it's only reading the first line of the txt file therfor outputing a "user not found" since it is not even getting past the first user 
+    //it's only reading the first line of the txt file therfor outputing a "user not found" since it is not even getting past the first user 
     //this probably has something to do with the string data type given i need to work more on this aspect.
     if(strstr(buffer,user_choice)!=NULL){
       fprintf(Updated_Data_base,"%s",buffer);
@@ -141,6 +145,6 @@ int  delete_user_from_data_base(){
     pFile=NULL;
     Updated_Data_base=NULL;
     return 0;
-  }
-  
+  } 
 }
+*/
