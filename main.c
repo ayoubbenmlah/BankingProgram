@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include <ctype.h>
 #include <stdbool.h>
 #include <time.h>
@@ -122,36 +123,26 @@ int  delete_data_base(){
 //this code below sucks and need work to do later.²
 
 int  delete_user_from_data_base(){
-  FILE* pFile=fopen("Data_set.dat","rb");
-  FILE* Updated_Data_base=fopen("Updated_Data_base.dat","wb");
-
-  if(pFile==NULL || Updated_Data_base==NULL){
-    printf("Error opening Data set!!\n");
-    return 1;
-  }
-  char user_choice[50];
-  char buffer[1024];
-  printf("Which user would you like to delete: ");
-  fgets(user_choice,sizeof(user_choice),stdin);
-  user_choice[strcspn(user_choice,"\n")]='\0';
-  getchar();
+  FILE *pfile=fopen("Data_set.dat","rb");
+  FILE *ptfile=fopen("temp.dat","wb");
+  char user_deletion_choice[256]="";
+  printf("Enter user for deletion: ");
+  fgets(user_deletion_choice,sizeof(user_deletion_choice),stdin);
+  user_deletion_choice[strcspn(user_deletion_choice,"\n")]='\0';
   
-  while(fgets(buffer,sizeof(buffer),pFile)!=NULL){
-    //it's only reading the first line of the txt file therfor outputing a "user not found" since it is not even getting past the first user 
-    //this probably has something to do with the string data type given i need to work more on this aspect.
-    if(strstr(buffer,user_choice)!=NULL){
-      fprintf(Updated_Data_base,"%s",buffer);
-    }else{
-      printf("user not found \n");
-      return 1;
+  char buffer[1024];
+  while (fgets(buffer,sizeof(buffer),pfile)!=NULL){
+    if(strstr(buffer,user_deletion_choice)==NULL){
+      fputs(buffer,ptfile);
     }
-      printf("User deleted successfully.\n");
-    fclose(Updated_Data_base);
-    fclose(pFile);
-    pFile=NULL;
-    Updated_Data_base=NULL;
-    return 0;
-  } 
+  }
+  fclose(pfile);
+  fclose(ptfile);
+  pfile=NULL;
+  ptfile=NULL;
+  
+  return 0;
+ 
 }
 
 int Display_user(){
