@@ -9,7 +9,7 @@
 int  appeand_user_data_to_file();
 int  delete_data_base();
 int  delete_user_from_data_base();
-
+int  display_useres();
 
 typedef struct{
   char username[50];
@@ -26,7 +26,8 @@ int main(){
   printf("1.Add new customers to our data base.\n");
   printf("2.delete a customer from the data base\n");
   printf("3.delete data base\n");
-  printf("4.Exit program\n");
+  printf("4.Display_useres\n");
+  printf("5.Exit program\n");
   do{
     printf("Enter choice: ");
     scanf(" %c",&user_choice);
@@ -36,12 +37,15 @@ int main(){
         appeand_user_data_to_file();
       break; 
       case '2':
-        //delete_user_from_data_base();
+        delete_user_from_data_base();
         break;
       case '3':
         delete_data_base();
         break;
       case '4':
+        display_useres();
+        break;
+      case '5':
         printf("Exiting program.\n");
         is_running=false;
         break;
@@ -58,7 +62,7 @@ int main(){
 int  appeand_user_data_to_file(){
   user_data_structure user_data;
 
-  FILE *pFile=fopen("Data_set.dat","a");
+  FILE *pFile=fopen("Data_set.dat","ab");
   if(pFile==NULL){
     printf("Error code 107!\n");
     return 1;
@@ -75,12 +79,12 @@ int  appeand_user_data_to_file(){
 
       printf("Enter balance: ");
       scanf("%lf",&user_data.balance);
-      printf("Successfuly added Balance of ----->%.2lf\n",user_data.balance);
+      printf("Successfuly added Balance of ----->$%.2lf\n",user_data.balance);
 
       printf("Do you want to Add a new users(Y/N): ");
       scanf(" %c",&user_choice);
       getchar();
-      fprintf(pFile,"{%s,%.2lf}\n",user_data.username,user_data.balance);
+      fprintf(pFile,"{%s,$%.2lf}\n",user_data.username,user_data.balance);
       fprintf(pFile,"%s","----------------------------------------\n");
       printf("----------------------------------------\n");
       
@@ -96,7 +100,7 @@ int  delete_data_base(){
   scanf("%c",&user_choie);
   
   if(toupper(user_choie)=='Y'){
-    FILE *fpointer=fopen("Data_set.dat","w");
+    FILE *fpointer=fopen("Data_set.dat","wb");
     if(fpointer==NULL){
       printf("Error code 107!\n");
       return 1;
@@ -116,10 +120,10 @@ int  delete_data_base(){
 }
 
 //this code below sucks and need work to do later.²
-/*
+
 int  delete_user_from_data_base(){
-  FILE* pFile=fopen("Data_set.txt","r");
-  FILE* Updated_Data_base=fopen("Updated_Data_base.txt","w");
+  FILE* pFile=fopen("Data_set.dat","rb");
+  FILE* Updated_Data_base=fopen("Updated_Data_base.dat","wb");
 
   if(pFile==NULL || Updated_Data_base==NULL){
     printf("Error opening Data set!!\n");
@@ -149,4 +153,23 @@ int  delete_user_from_data_base(){
     return 0;
   } 
 }
-*/
+
+int display_useres(){
+  FILE *pfile=fopen("Data_set.dat","rb");
+  char buffer[1024];
+  int counter=0;
+  if(pfile==NULL){
+    printf("Error Opening data set");
+    return 1;
+  }else{ 
+    while(fgets(buffer,sizeof(buffer),pfile)!=NULL){
+      printf("User %s",buffer);
+    }
+  fclose(pfile);
+  pfile=NULL;
+
+  return 0;
+}
+}
+
+
