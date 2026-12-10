@@ -9,7 +9,7 @@
 int  appeand_user_data_to_file();
 int  delete_data_base();
 int  delete_user_from_data_base();
-int  display_useres();
+int  Display_user();
 
 typedef struct{
   char username[50];
@@ -43,7 +43,7 @@ int main(){
         delete_data_base();
         break;
       case '4':
-        display_useres();
+        Display_user();
         break;
       case '5':
         printf("Exiting program.\n");
@@ -154,12 +154,11 @@ int  delete_user_from_data_base(){
   } 
 }
 
-int display_useres(){
+int Display_user(){
   FILE *pfile=fopen("Data_set.dat","rb");
   char buffer[1024];
-  int counter=0;
   if(pfile==NULL){
-    printf("Error Opening data set");
+    printf("Error Opening data set\n");
     return 1;
   }else{ 
     while(fgets(buffer,sizeof(buffer),pfile)!=NULL){
